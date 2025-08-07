@@ -4,9 +4,19 @@ import React from "react";
 interface ButtonProps {
   children: React.ReactNode;
   className?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-const Button: React.FC<ButtonProps> = ({ children, className, ...props }) => {
+const Button: React.FC<ButtonProps> = ({
+  children,
+  className,
+  type,
+  onClick,
+  disabled,
+  ...props
+}) => {
   return (
     <button
       className={`
@@ -25,6 +35,9 @@ const Button: React.FC<ButtonProps> = ({ children, className, ...props }) => {
          ${className ?? ""}
       `}
       {...props}
+      type={type || "button"}
+      disabled={disabled}
+      onClick={onClick}
     >
       {children}
     </button>
